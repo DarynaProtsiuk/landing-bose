@@ -1,0 +1,13 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+  }
+
+  .form__submit {
+    margin-top: rem(16);
+  }
+}

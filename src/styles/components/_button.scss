@@ -1,0 +1,32 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: rem(56);
+    padding-inline: rem(48);
+    color: var(--color-white);
+    background-color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+    border-radius: rem(40);
+    cursor: pointer;
+
+    @include font(700, rem(16), rem(27));
+    @include smooth;
+  }
+
+  .button:hover {
+    color: var(--color-text);
+    background-color: var(--color-white);
+    border-color: var(--color-text);
+  }
+
+  .button:active {
+    color: var(--color-white);
+    background-color: var(--color-accent-pressed);
+    border-color: var(--color-accent-pressed);
+  }
+}

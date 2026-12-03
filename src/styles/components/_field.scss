@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .field {
+    display: block;
+    width: 100%;
+  }
+
+  .field__control {
+    display: block;
+    width: 100%;
+    height: rem(48);
+    padding: rem(14) rem(16);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid transparent;
+    border-radius: rem(40);
+    outline: none;
+
+    @include font(400, rem(14), rem(20));
+    @include smooth(border-color 0.2s ease);
+  }
+
+  .field__control::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .field__control:hover {
+    border-color: var(--color-surface-border);
+  }
+
+  .field__control:focus-visible,
+  .field__control:not(:placeholder-shown) {
+    border-color: var(--color-text);
+  }
+
+  .field__control:user-invalid {
+    border-color: var(--color-error);
+  }
+
+  .field__control--textarea {
+    height: rem(148);
+    border-radius: rem(16);
+    resize: vertical;
+  }
+}

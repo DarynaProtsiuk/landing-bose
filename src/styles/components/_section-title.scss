@@ -1,0 +1,15 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .section-title {
+    letter-spacing: -1.5px;
+    text-align: center;
+    color: var(--color-text);
+
+    @include font(700, var(--fs-h2), 1);
+  }
+
+  .section-title--left {
+    text-align: left;
+  }
+}
