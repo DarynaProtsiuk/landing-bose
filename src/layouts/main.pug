@@ -1,0 +1,28 @@
+doctype html
+include ../mixins/icon
+include ../mixins/picture
+include ../mixins/button
+include ../mixins/field
+include ../mixins/product-card
+
+html(lang="en")
+  head
+    block meta
+      meta(charset="utf-8")
+      meta(name="viewport" content="width=device-width, initial-scale=1")
+      meta(name="theme-color" content="#E8EFF9")
+    block title
+      title BOSE — The world shades. Your music shines.
+    block styles
+      link(rel="stylesheet" href="/src/styles/main.scss")
+  body#page-top.page
+    a.skip-link(href="#main") Skip to content
+
+    block data
+
+    block header
+      include ../components/header
+      include ../components/menu
+
+    main#main.page__main
+      block content
