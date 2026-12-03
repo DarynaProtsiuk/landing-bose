@@ -1,0 +1,44 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .recommended {
+    padding-top: rem(96);
+  }
+
+  .recommended__title {
+    grid-column: 1 / -1;
+    margin-bottom: rem(48);
+  }
+
+  .recommended__item {
+    grid-column: 1 / -1;
+  }
+
+  .recommended__item + .recommended__item {
+    margin-top: rem(40);
+  }
+
+  @include mq(md) {
+    .recommended {
+      padding-top: rem(120);
+    }
+
+    .recommended__title {
+      margin-bottom: rem(64);
+    }
+
+    .recommended__item {
+      grid-column: 2 / 6;
+    }
+  }
+
+  @include mq(lg) {
+    .recommended__item {
+      grid-column: span 4;
+    }
+
+    .recommended__item + .recommended__item {
+      margin-top: 0;
+    }
+  }
+}
