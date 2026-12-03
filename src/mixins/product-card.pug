@@ -1,0 +1,14 @@
+//- +product-card(item): картка товару в секції Recommended
+mixin product-card(item)
+  article.product-card&attributes(attributes)
+    .product-card__media
+      +picture(item.image, item.alt, {
+        widths: [324, 648],
+        sizes: "(min-width: 1260px) 324px, (min-width: 744px) 392px, 280px",
+        cls: "product-card__image",
+        width: 648,
+        height: 648,
+      })
+    h3.product-card__title #{ item.title }
+    p.product-card__category #{ item.category }
+    p.product-card__price #{ item.price }

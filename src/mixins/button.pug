@@ -1,0 +1,6 @@
+//- +button(text, href): основна кнопка або посилання-кнопка
+mixin button(text, href)
+  if href
+    a.button(href=href)&attributes(attributes)= text
+  else
+    button.button(type="submit")&attributes(attributes)= text

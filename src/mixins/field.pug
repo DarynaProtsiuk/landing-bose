@@ -1,0 +1,21 @@
+//- +field(id, label, opts): поле форми з візуально прихованим label
+mixin field(id, label, opts = {})
+  - const { type = "text", name = id, placeholder = label, autocomplete = "off", required = true, textarea = false } = opts;
+  .field&attributes(attributes)
+    label.visually-hidden(for=id) #{ label }
+    if textarea
+      textarea.field__control.field__control--textarea(
+        id=id
+        name=name
+        placeholder=placeholder
+        required=required
+      )
+    else
+      input.field__control(
+        id=id
+        name=name
+        type=type
+        placeholder=placeholder
+        autocomplete=autocomplete
+        required=required
+      )
