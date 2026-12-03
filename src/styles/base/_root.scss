@@ -1,0 +1,54 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+$responsive-tokens: map.remove($layout-tokens, 'base');
+
+@mixin emit-tokens($tokens) {
+  @each $token, $value in $tokens {
+    --#{$token}: #{$value};
+  }
+}
+
+@layer base {
+  :root {
+    @each $name, $value in $colors {
+      --color-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $fonts {
+      --font-#{$name}: #{$value};
+    }
+
+    @include emit-tokens(map.get($layout-tokens, 'base'));
+  }
+
+  @each $name, $tokens in $responsive-tokens {
+    @include mq($name) {
+      :root {
+        @include emit-tokens($tokens);
+      }
+    }
+  }
+
+  body {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+
+    @include font(400, rem(16), 1.4);
+  }
+
+  :focus-visible {
+    @include focus-ring;
+  }
+}
+
+body {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  @include font(400, rem(16), 1.4);
+}
+
+:focus-visible {
+  @include focus-ring;
+}
