@@ -1,0 +1,14 @@
+aside#menu.menu(aria-label="Site navigation")
+  .grid.menu__top
+    a.menu__logo(href="#page-top" aria-label="BOSE home")
+      +icon("logo", 191, 24)
+    a.menu__close(href="#page-top" aria-label="Close navigation menu")
+      +icon("close", 24)
+  nav.grid.menu__nav(aria-label="Primary")
+    ul.menu__list
+      each item in navItems
+        li.menu__item
+          a.menu__link(href=item.href) #{ item.label }
+    .menu__contacts
+      a.menu__phone(href=contactDetails.phoneHref) #{ contactDetails.phoneLabel }
+      a.menu__cta(href=contactDetails.phoneHref) Call to order

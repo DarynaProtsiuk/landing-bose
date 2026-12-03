@@ -1,0 +1,104 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    color: var(--color-text);
+    background-color: var(--color-menu-bg);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+
+    @include smooth((opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease));
+  }
+
+  .menu:target {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .menu__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: rem(24);
+  }
+
+  .menu__logo,
+  .menu__close {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text);
+  }
+
+  .menu__nav {
+    display: flex;
+    flex-direction: column;
+    padding-block: rem(40) rem(48);
+  }
+
+  .menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: rem(32);
+  }
+
+  .menu__link {
+    display: inline-block;
+    padding-bottom: rem(8);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+
+    @include font(700, rem(22), rem(22));
+    @include smooth(border-color 0.2s ease);
+  }
+
+  .menu__link:hover,
+  .menu__link:focus-visible {
+    border-bottom-color: var(--color-text);
+  }
+
+  .menu__contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: rem(40);
+  }
+
+  .menu__phone {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    @include font(700, rem(16), rem(27));
+  }
+
+  .menu__cta {
+    display: inline-block;
+    margin-top: rem(16);
+    padding-bottom: rem(8);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--color-text);
+
+    @include font(700, rem(12), rem(16));
+  }
+
+  @include mq(md) {
+    .menu__top {
+      padding-top: rem(36);
+    }
+
+    .menu__nav {
+      padding-top: rem(56);
+    }
+  }
+}
