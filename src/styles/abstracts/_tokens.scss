@@ -1,0 +1,64 @@
+// Дизайн-токени макета BOSE New Version (Figma Dev Mode)
+
+$colors: (
+  'text': #292929,
+  'text-muted': #7e7e83,
+  'label': #9fadc2,
+  'bg': #fff,
+  'surface': #f8f8fa,
+  'surface-border': #d5d7de,
+  'menu-bg': #e8eff9,
+  'accent': #292929,
+  'accent-pressed': #111,
+  'white': #fff,
+  'error': #d93025,
+);
+$fonts: (
+  'main': (
+    'Inter',
+    -apple-system,
+    blinkmacsystemfont,
+    sans-serif,
+  ),
+);
+$breakpoints: (
+  'md': 744px,
+  'lg': 1260px,
+);
+
+// Параметри модульної сітки та адаптивних токенів для 320 / 744 / 1260
+$layout-tokens: (
+  'base': (
+    'grid-cols': 2,
+    'grid-gutter': 20px,
+    'grid-margin': 20px,
+    'grid-max-width': 1260px,
+    'header-h': 72px,
+    'hero-h': 568px,
+    'banner-h': 200px,
+    'fs-h1': 32px,
+    'fs-h2': 32px,
+    'fs-h3': 16px,
+  ),
+  'md': (
+    'grid-cols': 6,
+    'grid-gutter': 24px,
+    'grid-margin': 72px,
+    'header-h': 96px,
+    'hero-h': 960px,
+    'banner-h': 400px,
+    'fs-h1': 40px,
+    'fs-h2': 40px,
+    'fs-h3': 24px,
+  ),
+  'lg': (
+    'grid-cols': 12,
+    'grid-gutter': 24px,
+    'grid-margin': 120px,
+    'header-h': 96px,
+    'hero-h': 720px,
+    'banner-h': 460px,
+    'fs-h1': 48px,
+    'fs-h2': 48px,
+  ),
+);

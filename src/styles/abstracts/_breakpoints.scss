@@ -1,0 +1,13 @@
+@use 'sass:map';
+@use 'tokens' as *;
+
+// Mobile first: брейкпоінти макета BOSE (744px та 1260px)
+@mixin mq($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Невідомий брейкпоінт "#{$name}". Доступні: #{map.keys($breakpoints)}';
+  }
+
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
