@@ -1,0 +1,60 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .benefits {
+    padding-top: rem(96);
+  }
+
+  .benefits__title {
+    grid-column: 1 / -1;
+    margin-bottom: rem(32);
+  }
+
+  .benefits__content {
+    grid-column: 1 / -1;
+  }
+
+  .benefits__list {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+  }
+
+  .benefits__item {
+    color: var(--color-text);
+
+    @include font(700, rem(16), 1.4);
+  }
+
+  .benefits__text {
+    margin-top: rem(40);
+    color: var(--color-text);
+
+    @include font(400, rem(16), rem(27));
+  }
+
+  @include mq(md) {
+    .benefits {
+      padding-top: rem(120);
+    }
+
+    .benefits__title {
+      grid-column: 1 / 4;
+      margin-bottom: 0;
+    }
+
+    .benefits__content {
+      grid-column: 4 / 7;
+    }
+  }
+
+  @include mq(lg) {
+    .benefits__title {
+      grid-column: 1 / 6;
+    }
+
+    .benefits__content {
+      grid-column: 6 / 11;
+    }
+  }
+}
