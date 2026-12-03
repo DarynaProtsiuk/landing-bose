@@ -1,0 +1,21 @@
+section#categories.categories
+  .grid
+    h2.section-title.categories__title
+      | Browse Bose
+      br
+      | products by category
+    .categories__list
+      each category in productCategories
+        article.category
+          .grid.category__photos
+            each photo in category.photos
+              div(class=`category__photo category__photo--${photo.modifier}`)
+                +picture(photo.image, photo.alt, {
+                  widths: photo.widths,
+                  sizes: photo.sizes,
+                  cls: "category__image",
+                  width: photo.width,
+                  height: photo.height,
+                })
+          h3.category__title #{ category.title }
+    +button("View all", "#contacts").categories__button

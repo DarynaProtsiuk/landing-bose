@@ -1,0 +1,65 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .category {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .category__photos {
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  .category__photo {
+    grid-column: span 1;
+    overflow: hidden;
+  }
+
+  .category__image {
+    width: 100%;
+    height: rem(130);
+    object-fit: cover;
+
+    @include smooth(transform 0.35s ease);
+  }
+
+  .category__photo:hover .category__image {
+    transform: scale(1.04);
+  }
+
+  .category__title {
+    margin-top: rem(16);
+    color: var(--color-text);
+
+    @include font(700, var(--fs-h3), 1.4);
+  }
+
+  @include mq(md) {
+    .category__photo--wide {
+      grid-column: span 4;
+    }
+
+    .category__photo--narrow {
+      grid-column: span 2;
+    }
+
+    .category__image {
+      height: rem(187);
+    }
+  }
+
+  @include mq(lg) {
+    .category__photo--wide {
+      grid-column: span 8;
+    }
+
+    .category__photo--narrow {
+      grid-column: span 4;
+    }
+
+    .category__image {
+      height: rem(320);
+    }
+  }
+}
