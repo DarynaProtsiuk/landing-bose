@@ -1,0 +1,8 @@
+// Оголошення порядку каскадних шарів (Варіант 3: BEM + @layer)
+@use 'layers';
+@use 'abstracts' as *;
+@use 'reset';
+@use 'base';
+@use 'layout';
+@use 'components';
+@use 'utilities';
