@@ -1,0 +1,13 @@
+header.header
+  .grid.header__inner
+    a.header__logo(href="#page-top" aria-label="BOSE home")
+      +icon("logo", 191, 24)
+    .header__actions
+      a.header__phone(
+        href=contactDetails.phoneHref
+        aria-label=`Call ${contactDetails.phoneHeaderLabel}`
+      )
+        span.header__phone-number #{ contactDetails.phoneHeaderLabel }
+        +icon("phone", 24)
+      a.header__burger(href="#menu" aria-label="Open navigation menu")
+        +icon("burger", 24)

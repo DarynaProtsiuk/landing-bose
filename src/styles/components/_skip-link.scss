@@ -1,0 +1,21 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: rem(12);
+    left: rem(12);
+    z-index: 300;
+    padding: rem(10) rem(18);
+    color: var(--color-white);
+    background-color: var(--color-accent);
+    border-radius: rem(40);
+    transform: translateY(-200%);
+
+    @include font(700, rem(14), 1.2);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}

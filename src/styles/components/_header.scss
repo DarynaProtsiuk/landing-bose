@@ -1,0 +1,88 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 50;
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: rem(24);
+  }
+
+  .header__logo {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text);
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: rem(24);
+  }
+
+  .header__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(12);
+    color: var(--color-text);
+  }
+
+  .header__phone-number {
+    display: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateX(rem(8));
+    pointer-events: none;
+
+    @include font(700, rem(12), rem(16));
+    @include smooth((opacity 0.2s ease, transform 0.2s ease));
+  }
+
+  .header__phone:hover .header__phone-number,
+  .header__phone:focus-visible .header__phone-number {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .header__burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+  }
+
+  .header__burger-line {
+    @include smooth(width 0.2s ease);
+  }
+
+  .header__burger:hover .header__burger-line--top,
+  .header__burger:focus-visible .header__burger-line--top {
+    width: 13px;
+  }
+
+  .header__burger:hover .header__burger-line--bot,
+  .header__burger:focus-visible .header__burger-line--bot {
+    width: 9px;
+  }
+
+  @include mq(md) {
+    .header__inner {
+      padding-top: rem(36);
+    }
+
+    .header__actions {
+      gap: rem(32);
+    }
+
+    .header__phone-number {
+      display: inline-block;
+    }
+  }
+}
