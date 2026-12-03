@@ -4,7 +4,7 @@
 Адаптивна верстка _mobile first_ без жодного рядка власного JavaScript у фінальній збірці.
 
 - **Макет Figma:** [BOSE New Version (`v2 Bose`)](https://www.figma.com/design/xIVUXIPZ3hdpEFilC0qbTL/BOSE-New-Version)
-- **Демо (GitHub Pages):** `https://<username>.github.io/landing-bose/`
+- **Демо (GitHub Pages):** `https://https://darynaprotsiuk.github.io/landing-bose/.github.io/landing-bose/`
 
 ## Команди запуску
 
