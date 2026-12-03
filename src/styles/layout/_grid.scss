@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+@layer layout {
+  // Модульна сітка: 2 колонки (320px), 6 колонок (744px), 12 колонок (1260px)
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    width: min(100%, var(--grid-max-width));
+    margin-inline: auto;
+    padding-inline: var(--grid-margin);
+  }
+
+  // Модифікатор візуалізації колонок сітки (замість 1px рамки — градієнт)
+  .grid--debug {
+    --grid-col: calc((100% - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols));
+
+    background-image: repeating-linear-gradient(
+      to right,
+      rgb(255 0 0 / 10%) 0,
+      rgb(255 0 0 / 10%) var(--grid-col),
+      transparent var(--grid-col),
+      transparent calc(var(--grid-col) + var(--grid-gutter))
+    );
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+}
