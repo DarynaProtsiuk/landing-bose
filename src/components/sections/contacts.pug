@@ -1,0 +1,38 @@
+section#contacts.contacts
+  .grid
+    h2.section-title.contacts__title Contact us
+    form.form.contacts__form(action="#sent" method="get" aria-label="Contact form")
+      +field("contact-name", "Name", {
+        type: "text",
+        name: "name",
+        placeholder: "Name",
+        autocomplete: "name",
+      }).form__field
+      +field("contact-email", "Email", {
+        type: "email",
+        name: "email",
+        placeholder: "Email",
+        autocomplete: "email",
+      }).form__field
+      +field("contact-message", "Message", {
+        name: "message",
+        placeholder: "Message",
+        textarea: true,
+      }).form__field
+      +button("Send").form__submit
+      p#sent.contacts__success(role="status") Thank you! Your message has been received.
+    address.contacts__info
+      .contacts__group
+        p.contacts__label Phone
+        a.contacts__value(href=contactDetails.phoneHref) #{ contactDetails.phoneLabel }
+      .contacts__group
+        p.contacts__label Email
+        a.contacts__value(href=`mailto:${contactDetails.email}`) #{ contactDetails.email }
+      .contacts__group
+        p.contacts__label Address
+        a.contacts__value(href=contactDetails.mapHref target="_blank" rel="noopener noreferrer")
+          | #{ contactDetails.addressLines[0] }
+          br
+          | #{ contactDetails.addressLines[1] }
+          br
+          | #{ contactDetails.addressLines[2] }

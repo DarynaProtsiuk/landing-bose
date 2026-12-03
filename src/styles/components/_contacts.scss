@@ -1,0 +1,87 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .contacts {
+    padding-block: rem(96) rem(120);
+  }
+
+  .contacts__title {
+    grid-column: 1 / -1;
+    margin-bottom: rem(48);
+  }
+
+  .contacts__form {
+    grid-column: 1 / -1;
+  }
+
+  .contacts__success {
+    display: none;
+    padding: rem(12) rem(16);
+    color: var(--color-text);
+    background-color: var(--color-menu-bg);
+    border-radius: rem(16);
+
+    @include font(400, rem(14), rem(20));
+  }
+
+  .contacts__success:target {
+    display: block;
+  }
+
+  .contacts__info {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+    margin-top: rem(48);
+  }
+
+  .contacts__label {
+    margin-bottom: rem(8);
+    color: var(--color-label);
+
+    @include font(400, rem(14), 1.4);
+  }
+
+  .contacts__value {
+    display: inline-block;
+    color: var(--color-text);
+
+    @include font(400, rem(16), 1.4);
+    @include smooth(color 0.2s ease);
+  }
+
+  .contacts__value:hover,
+  .contacts__value:focus-visible {
+    color: var(--color-text-muted);
+  }
+
+  @include mq(md) {
+    .contacts {
+      padding-top: rem(120);
+    }
+
+    .contacts__title {
+      margin-bottom: rem(64);
+    }
+
+    .contacts__form {
+      grid-column: 1 / 4;
+    }
+
+    .contacts__info {
+      grid-column: 4 / 7;
+      margin-top: 0;
+    }
+  }
+
+  @include mq(lg) {
+    .contacts__form {
+      grid-column: 1 / 6;
+    }
+
+    .contacts__info {
+      grid-column: 7 / 12;
+    }
+  }
+}
